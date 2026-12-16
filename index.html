@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MB AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#100d1d;
+  color:white;
+  padding:24px;
+}
+header{text-align:center;padding:20px}
+h1{color:#b58cff;font-size:38px}
+p{color:#c9bfdc}
+.card{
+  background:#211a35;
+  padding:20px;
+  border-radius:18px;
+  max-width:500px;
+  margin:20px auto;
+}
+label{display:block;margin:18px 0 8px}
+textarea,select{
+  width:100%;
+  padding:14px;
+  border:1px solid #55436f;
+  border-radius:10px;
+  background:#171225;
+  color:white;
+  font-size:16px;
+}
+button{
+  width:100%;
+  padding:16px;
+  margin-top:22px;
+  border:0;
+  border-radius:12px;
+  background:#8b5cf6;
+  color:white;
+  font-size:18px;
+  font-weight:bold;
+}
+#message{line-height:1.8;color:#d7c4ff}
+</style>
+</head>
+<body>
+<header>
+  <h1>MB AI</h1>
+  <p>اصنع أفكار فيديوهاتك بالذكاء الاصطناعي</p>
+</header>
+
+<div class="card">
+  <h2>🎬 إنشاء فيديو جديد</h2>
+
+  <label>اكتب وصف الفيديو</label>
+  <textarea id="prompt" rows="4"
+  placeholder="مثال: أسد يمشي في غابة سينمائية"></textarea>
+
+  <label>نوع الفيديو</label>
+  <select id="style">
+    <option>سينمائي</option>
+    <option>فيديو قصير</option>
+    <option>واقعي</option>
+    <option>أنمي</option>
+  </select>
+
+  <label>مدة الفيديو</label>
+  <select id="duration">
+    <option>5 ثوانٍ</option>
+    <option>10 ثوانٍ</option>
+    <option>15 ثانية</option>
+  </select>
+
+  <button onclick="createVideo()">إنشاء الفيديو</button>
+  <p id="message"></p>
+</div>
+
+<script>
+function createVideo(){
+  const prompt=document.getElementById("prompt").value.trim();
+  const message=document.getElementById("message");
+
+  if(!prompt){
+    message.textContent="اكتب وصف الفيديو أولاً.";
+    return;
+  }
+
+  message.textContent=
+  "تم تسجيل فكرتك! واجهة توليد الفيديو جاهزة للتطوير، لكن خدمة الذكاء الاصطناعي لم يتم ربطها بعد.";
+}
+</script>
+</body>
+</html>
